@@ -7,6 +7,8 @@
 using namespace std;
 
 
-void CayleyTableZ4();
+// void CayleyTableZ4();
 
 void CayleyTableZn(int n);
+
+int FindElementOrder(const Zn& a);
