@@ -1,6 +1,7 @@
 #include "groups.hpp"
 
 
+// Zn
 Zn::Zn(int n, int element) {
     group_order_ = n;
     identity_ = 0;
@@ -30,6 +31,31 @@ Zn operator+(const Zn& a, const Zn& b) {
 std::ostream& operator<<(std::ostream& os, const Zn& a) {
   os << a.GetElement();
   return os;
+}
+
+
+//ZnxZn
+ZnxZn::ZnxZn(const Zn& p, const Zn& q) {
+    zp_ = p;
+    zq_ = q;
+    order_pq_ = {zp_.GetGroupOrder(), zq_.GetGroupOrder()};
+    group_order_ = lcm(zp_.GetGroupOrder(), zq_.GetGroupOrder());
+    identity_ = {zp_.GetIdentity(), zq_.GetIdentity()};
+    element_ = {zp_.GetElement(), zq_.GetElement()};
+}
+
+Zn ZnxZn::GetZp() {
+    return zp_;
+}
+
+Zn ZnxZn::GetZq() {
+    return zq_;
+}
+
+ZnxZn operator*(const ZnxZn& a, const ZnxZn& b) {
+    Zn zx = a.GetZp() + b.GetZp();
+    Zn zy = a.GetZq() + b.GetZq();
+    ZnxZn(zx, zy);
 }
 
 
