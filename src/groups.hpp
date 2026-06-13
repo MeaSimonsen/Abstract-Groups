@@ -8,6 +8,7 @@ using namespace std;
 
 class Zn {
     public:
+        Zn();
         Zn(int n, int element);
 
         int GetGroupOrder() const;
@@ -29,8 +30,10 @@ class ZnxZn {
     public:
         ZnxZn(const Zn& p, const Zn& q);
 
-        Zn GetZp();
-        Zn GetZq();
+        Zn GetZp() const;
+        Zn GetZq() const;
+        vector<int> GetIdentity() const;
+        vector<int> GetElement() const;
 
     private:
         Zn zp_;
@@ -40,6 +43,10 @@ class ZnxZn {
         vector<int> identity_;
         vector<int> element_;
 };
+
+ZnxZn operator*(const ZnxZn& a, const ZnxZn& b);
+
+std::ostream& operator<<(std::ostream& os, const ZnxZn& a);
 
 
 // class Z4 {

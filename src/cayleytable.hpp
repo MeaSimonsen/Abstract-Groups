@@ -11,4 +11,8 @@ using namespace std;
 
 void CayleyTableZn(int n);
 
+void CayleyTableZnxZn(int p, int q);
+
 int FindElementOrder(const Zn& a);
+
+int FindElementOrder(const ZnxZn& a);

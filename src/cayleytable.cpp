@@ -19,6 +19,30 @@ void CayleyTableZn(int n) {
     cout << endl;
 }
 
+void CayleyTableZnxZn(int p, int q) {
+    cout << "* | ";
+    for (int n = 0; n < p; n++) {
+        for (int m = 0; m < q; m++) {
+            cout << ZnxZn(Zn(p, n), Zn(q, m)) << " ";
+        }
+    }
+    cout << endl;
+
+    for (int n = 0; n < p; n++) {
+        for (int m = 0; m < q; m++) {
+            cout << ZnxZn(Zn(p, n), Zn(q, m)) << " | ";
+            for (int k = 0; k < p; k++) {
+                for (int l = 0; l < q; l++) {
+                    cout << ZnxZn(Zn(p, n), Zn(q, m)) * ZnxZn(Zn(p, k), Zn(q, l)) << " ";
+                }
+            }
+            cout << endl;
+        }
+    }
+
+    cout << endl;
+}
+
 int FindElementOrder(const Zn& a) {
     int e = a.GetIdentity();
     int i = 1;
@@ -26,6 +50,19 @@ int FindElementOrder(const Zn& a) {
     int b_element = b.GetElement();
     while (b_element != e) {
         b = b + a;
+        b_element = b.GetElement();
+        i++;
+    }
+    return i;
+}
+
+int FindElementOrder(const ZnxZn& a) {
+    vector<int> e = a.GetIdentity();
+    int i = 1;
+    ZnxZn b = a;
+    vector<int> b_element = b.GetElement();
+    while (b_element != e) {
+        b = b * a;
         b_element = b.GetElement();
         i++;
     }

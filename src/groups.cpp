@@ -2,6 +2,8 @@
 
 
 // Zn
+Zn::Zn() : group_order_(1), identity_(0), element_(0) {}
+
 Zn::Zn(int n, int element) {
     group_order_ = n;
     identity_ = 0;
@@ -35,27 +37,42 @@ std::ostream& operator<<(std::ostream& os, const Zn& a) {
 
 
 //ZnxZn
-ZnxZn::ZnxZn(const Zn& p, const Zn& q) {
-    zp_ = p;
-    zq_ = q;
+ZnxZn::ZnxZn(const Zn& p, const Zn& q) : zp_(p), zq_(q) {
     order_pq_ = {zp_.GetGroupOrder(), zq_.GetGroupOrder()};
-    group_order_ = lcm(zp_.GetGroupOrder(), zq_.GetGroupOrder());
+    group_order_ = zp_.GetGroupOrder() * zq_.GetGroupOrder();
     identity_ = {zp_.GetIdentity(), zq_.GetIdentity()};
     element_ = {zp_.GetElement(), zq_.GetElement()};
 }
 
-Zn ZnxZn::GetZp() {
+Zn ZnxZn::GetZp() const {
     return zp_;
 }
 
-Zn ZnxZn::GetZq() {
+Zn ZnxZn::GetZq() const {
     return zq_;
+}
+
+vector<int> ZnxZn::GetIdentity() const {
+    return identity_;
+}
+
+vector<int> ZnxZn::GetElement() const {
+    return element_;
 }
 
 ZnxZn operator*(const ZnxZn& a, const ZnxZn& b) {
     Zn zx = a.GetZp() + b.GetZp();
     Zn zy = a.GetZq() + b.GetZq();
-    ZnxZn(zx, zy);
+    return ZnxZn(zx, zy);
+}
+
+std::ostream& operator<<(std::ostream& os, const ZnxZn& a) {
+    Zn zp = a.GetZp();
+    Zn zq = a.GetZq();
+    int zp_element = zp.GetElement();
+    int zq_element = zq.GetElement();
+    os << "(" << zp_element << ", " << zq_element << ")";
+    return os;
 }
 
 
