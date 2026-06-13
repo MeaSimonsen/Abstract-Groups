@@ -60,7 +60,7 @@ void CayleyTable(int p, int q) {
 void PrintOrders(int n) {
     bool cyclic = false;  // initialize to non-cyclic
     // Print group order.
-    cout << "|Z" << n << "| = " << Zn(n, 0).GetGroupOrder() << endl << endl;
+    cout << "|Z_" << n << "| = " << Zn(n, 0).GetGroupOrder() << endl << endl;
 
     // Print order of each element.
     for (int i = 0; i < n; i++) {
@@ -90,7 +90,7 @@ void PrintOrders(int n) {
 void PrintOrders(int p, int q) {
     bool cyclic = false;  // initialize to non-cyclic
     // Print group order.
-    cout << "|Z" << p << " x Z" << q << "| = " << ZnxZn(Zn(p, 0), Zn(q, 0)).GetGroupOrder() << endl << endl;
+    cout << "|Z_" << p << " x Z_" << q << "| = " << ZnxZn(Zn(p, 0), Zn(q, 0)).GetGroupOrder() << endl << endl;
 
     // Print order of each element.
     for (int i = 0; i < p; i++) {
