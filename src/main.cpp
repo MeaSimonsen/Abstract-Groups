@@ -2,20 +2,12 @@
 #include "groups.hpp"
 
 int main() {
-    // CayleyTableZ4();
-    CayleyTableZn(5);
-    for (int i = 0; i < 12; i++) {
-        cout << "|" << Zn(12, i) << "| = " << FindElementOrder(Zn(12, i)) << ", ";
-    }
-    cout << endl << endl;
+    // To print data for Z_n, insert n.
+    CayleyTable(5);  
+    PrintOrders(5);
 
-    CayleyTableZnxZn(2, 2);
-    for (int i = 0; i < 2; i++) {
-        for (int j = 0; j < 2; j++) {
-            cout << "|" << ZnxZn(Zn(2, i), Zn(2, j)) << "| = " << FindElementOrder(ZnxZn(Zn(2, i), Zn(2, j))) << ", ";
-        }
-    }
-    cout << endl << endl;
-    
+    // To print data for Z_n x Z_m, insert n, m.
+    CayleyTable(4, 2);
+    PrintOrders(4, 2);
     return 0;
 }

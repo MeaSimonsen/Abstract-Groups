@@ -1,7 +1,8 @@
 #include "groups.hpp"
 
 
-// Zn
+// Z_n:
+
 Zn::Zn() : group_order_(1), identity_(0), element_(0) {}
 
 Zn::Zn(int n, int element) {
@@ -36,7 +37,8 @@ std::ostream& operator<<(std::ostream& os, const Zn& a) {
 }
 
 
-//ZnxZn
+//Z_n x Z_n:
+
 ZnxZn::ZnxZn(const Zn& p, const Zn& q) : zp_(p), zq_(q) {
     order_pq_ = {zp_.GetGroupOrder(), zq_.GetGroupOrder()};
     group_order_ = zp_.GetGroupOrder() * zq_.GetGroupOrder();
@@ -60,6 +62,10 @@ vector<int> ZnxZn::GetElement() const {
     return element_;
 }
 
+int ZnxZn::GetGroupOrder() const {
+    return group_order_;
+}
+
 ZnxZn operator*(const ZnxZn& a, const ZnxZn& b) {
     Zn zx = a.GetZp() + b.GetZp();
     Zn zy = a.GetZq() + b.GetZq();
@@ -75,6 +81,8 @@ std::ostream& operator<<(std::ostream& os, const ZnxZn& a) {
     return os;
 }
 
+
+// TESTING WITH Z_4
 
 // Z4::Z4(int element) {
 //     element_ = element % 4;

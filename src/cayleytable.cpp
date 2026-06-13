@@ -1,7 +1,10 @@
 #include "cayleytable.hpp"
 
 
-void CayleyTableZn(int n) {
+void CayleyTable(int n) {
+    cout << endl;
+    cout << "Group Z_" << n << endl;
+    cout << "~~~~~~~~~~~" << endl << endl;
     cout << "+_" << n << " | ";
     for (int i = 0; i < n; i++) {
         cout << Zn(n, i) << " ";
@@ -19,7 +22,10 @@ void CayleyTableZn(int n) {
     cout << endl;
 }
 
-void CayleyTableZnxZn(int p, int q) {
+void CayleyTable(int p, int q) {
+    cout << endl;
+    cout << "Group Z_" << p << " x Z_" << q << endl;
+    cout << "~~~~~~~~~~~~~~~~" << endl << endl;
     cout << "* | ";
     for (int n = 0; n < p; n++) {
         for (int m = 0; m < q; m++) {
@@ -40,6 +46,54 @@ void CayleyTableZnxZn(int p, int q) {
         }
     }
 
+    cout << endl;
+}
+
+void PrintOrders(int n) {
+    bool cyclic = false;
+    cout << "|Z" << n << "| = " << Zn(n, 0).GetGroupOrder() << endl;
+    for (int i = 0; i < n; i++) {
+        cout << "|" << Zn(n, i) << "| = " << FindElementOrder(Zn(n, i));
+        if (FindElementOrder(Zn(n, i)) == Zn(n, 0).GetGroupOrder()) {
+            cout << " (Generator)";
+            cyclic = true;
+        }
+        if (i < (n - 1)) {
+            cout << ", ";
+        }
+    }
+    cout << endl;
+    if (cyclic) {
+        cout << "Cyclic!" << endl;
+    }
+    else {
+        cout << "Non-Cyclic" << endl;
+    }
+    cout << endl;
+}
+
+void PrintOrders(int p, int q) {
+    bool cyclic = false;
+    cout << "|Z" << p << " x Z" << q << "| = " << ZnxZn(Zn(p, 0), Zn(q, 0)).GetGroupOrder() << endl;
+    for (int i = 0; i < p; i++) {
+        for (int j = 0; j < q; j++) {
+            cout << "|" << ZnxZn(Zn(p, i), Zn(q, j)) << "| = " << FindElementOrder(ZnxZn(Zn(p, i), Zn(q, j)));
+            if (FindElementOrder(ZnxZn(Zn(p, i), Zn(q, j))) == ZnxZn(Zn(p, i), Zn(q, j)).GetGroupOrder()) {
+            cout << " (Generator)";
+            cyclic = true;
+            }
+            if ((i < (p - 1)) || (j < (q - 1))) {
+                cout << ", ";
+            }
+        }
+    }
+    cout << endl;
+    if (cyclic) {
+        cout << "Cyclic!" << endl;
+    }
+    else {
+        cout << "Non-Cyclic" << endl;
+    }
     cout << endl;
 }
 
@@ -69,6 +123,8 @@ int FindElementOrder(const ZnxZn& a) {
     return i;
 }
 
+
+// TESTING WITH Z_4
 
 // void CayleyTableZ4() {
 //     cout << "+_4 | ";
