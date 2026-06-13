@@ -10,21 +10,25 @@ using namespace std;
 
 class Zn {
     public:
-        Zn();
+        // Constructors
+        Zn();  // Default constructor - identity element
         Zn(int n, int element);
 
+        // Getters
         int GetGroupOrder() const;
         int GetIdentity() const;
         int GetElement() const;
 
     private: 
-        int group_order_;
-        int identity_;
-        int element_;
+        int group_order_;  // Number of elements in group
+        int identity_;  // Group identity
+        int element_;  // Group element working with
 };
 
+// Change + operator to + mod n.
 Zn operator+(const Zn& a, const Zn& b);
 
+// Change << operator to print integer element.
 std::ostream& operator<<(std::ostream& os, const Zn& a);
 
 
@@ -32,8 +36,10 @@ std::ostream& operator<<(std::ostream& os, const Zn& a);
 
 class ZnxZn {
     public:
+        // Constructors
         ZnxZn(const Zn& p, const Zn& q);
 
+        // Getters
         Zn GetZp() const;
         Zn GetZq() const;
         vector<int> GetIdentity() const;
@@ -41,16 +47,18 @@ class ZnxZn {
         int GetGroupOrder() const;
 
     private:
-        Zn zp_;
-        Zn zq_;
-        vector<int> order_pq_;
-        int group_order_;
-        vector<int> identity_;
-        vector<int> element_;
+        Zn zp_;  // First Z_n
+        Zn zq_;  // Second Z_n
+        vector<int> order_pq_;  // Orders of two groups
+        int group_order_;  // Order of the external direct product - p * q
+        vector<int> identity_;  // Identity element - (e_p, e_q)
+        vector<int> element_;  // Group element working with
 };
 
+// Change * operator to element-wise + mod p or q.
 ZnxZn operator*(const ZnxZn& a, const ZnxZn& b);
 
+// Change << to print (zp, zq).
 std::ostream& operator<<(std::ostream& os, const ZnxZn& a);
 
 
