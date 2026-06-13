@@ -6,7 +6,9 @@ This program allows the user to input groups of integers mod n (n is a natural n
 In terminal:
 
 cmake -S . -B build
+
 cmake --build build
+
 ./build/abstractgroups
 
 ## How To Use
@@ -49,7 +51,7 @@ An element is a generator when its order equals the order of the group. This mea
 ### Examples
 The groups involved in this program are Z_n and Z_n x Z_n.
 
-Z_n is the set of integers 0 - (n-1) under addition mod n. An example is (Z_3, +_3) = {0, 1, 2} under addition mod 3.
+Z_n is the set of integers 0 to (n - 1) under addition mod n. An example is (Z_3, +_3) = {0, 1, 2} under addition mod 3.
 
 Z_n x Z_n is the external direct product of two Z_n groups. These two groups can be of any order (the n's don't have to match.) The first element of an external direct product comes from the first group, and the second from the second. Each are operated element-wise and separately. An example is Z_2 x Z_3 = {0, 1} x {0, 1, 2} = {(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)}.
 
